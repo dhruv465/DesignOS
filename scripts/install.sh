@@ -5,6 +5,8 @@
 # flag is cleared anyway, so macOS opens it without the "could not verify" block.
 set -eu
 
+# One function, called on the last line: if `curl | sh` drops mid-download, a partial script runs nothing.
+main() {
 if [ -t 1 ] && [ "${TERM:-}" != "dumb" ]; then
   BOLD=$(printf '\033[1m')
   DIM=$(printf '\033[2m')
@@ -86,10 +88,6 @@ printf "  ${MAGENTA}✦${RESET} ${BOLD}Masonry Reference Library${RESET}\n"
 printf "    ${DIM}Collect images, videos, and visual ideas in one place.${RESET}\n"
 printf "    ${DIM}Local-first, lightning-fast, and private on your Mac.${RESET}\n\n"
 
-printf "  ${CYAN}✦${RESET} ${BOLD}Spaces — Freeform Canvas${RESET}\n"
-printf "    ${DIM}Compose moodboards with images, typography, notes & palettes.${RESET}\n"
-printf "    ${DIM}Export your direction as crisp PNG or SVG boards.${RESET}\n\n"
-
 printf "  ${YELLOW}✦${RESET} ${BOLD}Color & Visual Search${RESET}\n"
 printf "    ${DIM}Filter references by extracted color tones, search inside text${RESET}\n"
 printf "    ${DIM}with OCR, or find by semantic aesthetic meaning.${RESET}\n\n"
@@ -108,3 +106,6 @@ printf "  ${DIM}─────────────────────�
 
 printf "  ${GREEN}🚀${RESET} Launching %s…\n\n" "$app"
 open "$app"
+}
+
+main "$@"
