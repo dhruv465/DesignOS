@@ -358,10 +358,10 @@ function library(openDetail) {
     el.tabIndex = 0;
     el.setAttribute('role', 'button');
     el.setAttribute('aria-label', `${el.dataset.title}. Open details`);
-    const it = { el, ar: +el.style.getPropertyValue('--ar'), shown: true, placed: false, ocr: $$('.ocr', el) };
+    const it = { el, ar: +el.style.getPropertyValue('--ar'), shown: true, placed: false, ocr: el.dataset.text || '' };
     it.tags = el.dataset.tags.split(' ');
     it.colors = el.dataset.colors.split(' ');
-    it.text = `${el.dataset.title} ${el.dataset.tags} ${it.ocr.map((o) => o.textContent).join(' ')}`.toLowerCase();
+    it.text = `${el.dataset.title} ${el.dataset.tags} ${it.ocr}`.toLowerCase();
     it.body = new Body({ x: 0, y: 0, r: 0, s: 1 }, place(el));
     el.addEventListener('click', () => openDetail(it));
     el.addEventListener('keydown', (e) => {
@@ -401,7 +401,6 @@ function library(openDetail) {
 
   function apply() {
     const q = input.value.trim().toLowerCase();
-    const words = q.split(/\s+/).filter((w) => w.length > 1 && !w.includes(':'));
     let n = 0;
     for (const it of items) {
       const show = matches(it, q) && (!color || it.colors.includes(color));
@@ -409,8 +408,7 @@ function library(openDetail) {
       it.shown = show;
       it.el.classList.toggle('out', !show);
       it.el.inert = !show;
-      for (const o of it.ocr) o.classList.toggle('hit', show && words.some((w) => o.textContent.toLowerCase().includes(w)));
-      n += show;
+        n += show;
     }
     count.textContent = n ? `${n} reference${n === 1 ? '' : 's'}` : 'No matches';
     empty.hidden = n > 0;
@@ -540,7 +538,7 @@ function detailer() {
       i.title = c;
       return i;
     }));
-    $('.d-text', dlg).textContent = it.ocr.map((o) => o.textContent).join(' · ') || 'None';
+    $('.d-text', dlg).textContent = it.ocr || 'None';
     document.documentElement.style.overflow = 'hidden';
     dlg.showModal();
     mb.set({ x: 0, y: 0, s: 1 });
