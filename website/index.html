@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DesignOS — A local-first design reference library for Mac</title>
-<meta name="description" content="Save images, videos, pages and posts into one searchable library on your Mac. Find references by text or colour, compose boards in Spaces, and give AI coding tools visual context.">
+<meta name="description" content="Save images, videos, pages and posts into one searchable library on your Mac. Find references by text or colour, organise them into collections, and give AI coding tools visual context.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -80,16 +80,16 @@
       <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
       <div class="win-tabs" role="tablist" aria-label="Screenshots">
         <button role="tab" aria-selected="true" aria-controls="shot-library" id="tab-library">Library</button>
-        <button role="tab" aria-selected="false" aria-controls="shot-spaces" id="tab-spaces">Spaces</button>
+        <button role="tab" aria-selected="false" aria-controls="shot-collections" id="tab-collections">Collections</button>
       </div>
       <span class="lights ghost" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
     <div class="win-body">
-      <img id="shot-library" role="tabpanel" aria-labelledby="tab-library" src="assets/library.png" width="1320" height="900" loading="lazy" alt="DesignOS library: a masonry gallery of design references organised into four collections.">
-      <img id="shot-spaces" role="tabpanel" aria-labelledby="tab-spaces" src="assets/spaces.png" width="1320" height="900" loading="lazy" alt="DesignOS Spaces: a brand direction board with reference images, a headline and a five-colour palette." hidden>
+      <img id="shot-library" role="tabpanel" aria-labelledby="tab-library" src="assets/library.jpg" width="1320" height="900" loading="lazy" alt="DesignOS library: a masonry gallery of saved app screens, 3D renders and motion clips, with four collections above it and the Explore, Library and Collections switcher below.">
+      <img id="shot-collections" role="tabpanel" aria-labelledby="tab-collections" src="assets/collections.jpg" width="1320" height="900" loading="lazy" alt="DesignOS Collections: four collections shown as a row of covers in dark space, with Mobile &amp; UI in front." hidden>
     </div>
   </div>
-  <p class="caption">Real screenshots of DesignOS 0.6.0 with original demo artwork.</p>
+  <p class="caption">Real screenshots of DesignOS 0.6.16.</p>
   </div>
 </section>
 
@@ -268,43 +268,6 @@
   </div>
 </section>
 
-<!-- 03 Spaces -->
-<section class="sec" id="spaces" aria-labelledby="spaces-title">
-  <header class="sec-head">
-    <p class="label"><span>03</span> Spaces</p>
-    <h2 id="spaces-title">Turn references <em>into a direction.</em></h2>
-    <p class="sub">Arrange references, text, shapes and drawings on a canvas. Present the board, or export it as PNG or SVG.</p>
-  </header>
-  <div class="space">
-    <div class="space-top">
-      <span class="pill round" aria-hidden="true">‹</span>
-      <span class="pill title">Lumen — brand direction</span>
-      <span class="space-end"><span class="saved">Saved</span><button class="pill" type="button" data-present><svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg> Present</button></span>
-    </div>
-    <div class="tools" aria-hidden="true">
-      <i class="on"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></i>
-      <i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="9.5" r="1.5"/><path d="m20 15-4-4-8 9"/></svg></i>
-      <i><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16m-3 0h6"/></svg></i>
-      <i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></i>
-      <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></i>
-      <i><svg viewBox="0 0 24 24"><path d="M5 19 19 5m0 0h-7m7 0v7"/></svg></i>
-      <i><svg viewBox="0 0 24 24"><path d="m15 4 5 5L9 20H4v-5z"/></svg></i>
-    </div>
-    <div class="board" aria-label="Demo board. Drag the items around." role="group">
-      <div class="board-inner">
-        <div class="item it-text" data-x="96" data-y="44"><small>LUMEN / BRAND DIRECTION</small><p>Warm, unhurried, a little bold.</p></div>
-        <div class="item it-ref" data-x="104" data-y="262" data-r="-2" data-clone="hours" style="width:290px"></div>
-        <div class="item it-ref" data-x="436" data-y="300" data-r="1.5" data-clone="threshold" style="width:250px"></div>
-        <div class="item it-ref" data-x="752" data-y="96" data-r="2" data-clone="specimen" style="width:230px"></div>
-        <div class="item it-note" data-x="1010" data-y="120" data-r="3">Serif headlines, sans for UI. Lots of air between things.</div>
-        <div class="item it-pal" data-x="744" data-y="500"><span><i style="--c:#3b2416"></i><i style="--c:#e8743b"></i><i style="--c:#f0b44c"></i><i style="--c:#f3e6d3"></i><i style="--c:#2f5bd3"></i></span><small>UMBER / EMBER / AMBER / PAPER / INK BLUE</small></div>
-      </div>
-    </div>
-    <div class="zoom" aria-hidden="true"><span>−</span><output>100%</output><span>+</span></div>
-  </div>
-  <p class="caption">Drag anything. Flick it and it carries its momentum.</p>
-</section>
-
 <!-- Details bento -->
 <section class="sec more" id="more" aria-labelledby="more-title">
   <header class="sec-head">
@@ -335,7 +298,7 @@
         <div><dt><kbd>⌘</kbd><kbd>F</kbd></dt><dd>Search</dd></div>
         <div><dt><kbd>⌘</kbd><kbd>O</kbd></dt><dd>Import files</dd></div>
         <div><dt><kbd>⌘</kbd><kbd>N</kbd></dt><dd>New collection</dd></div>
-        <div><dt><kbd>⌘</kbd><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Library, Collections, Spaces, Explore</dd></div>
+        <div><dt><kbd>⌘</kbd><kbd>1</kbd> <kbd>2</kbd> <kbd>4</kbd></dt><dd>Library, Collections, Explore</dd></div>
       </dl>
     </article>
     <article class="tile t-libs">
@@ -353,7 +316,7 @@
 <section class="sec dark" id="context" aria-labelledby="context-title">
   <div class="inner">
     <header class="sec-head">
-      <p class="label"><span>04</span> AI context</p>
+      <p class="label"><span>03</span> AI context</p>
       <h2 id="context-title">Show your AI tools <em>what you mean.</em></h2>
       <p class="sub">Connect an MCP client and your coding assistant can search your library and pull reference images while it builds. The bundled server opens your library read-only.</p>
     </header>
@@ -384,7 +347,7 @@
 <!-- 05 Privacy -->
 <section class="sec" id="private" aria-labelledby="private-title">
   <header class="sec-head">
-    <p class="label"><span>05</span> Privacy</p>
+    <p class="label"><span>04</span> Privacy</p>
     <h2 id="private-title">Your library is a folder. <em>On your Mac.</em></h2>
     <p class="sub">References live in plain folders with JSON metadata and a search index you can rebuild. There's no DesignOS account to create, and no DesignOS cloud to trust.</p>
   </header>
@@ -410,7 +373,7 @@
     <div><b>No account</b><span>Open the app and start saving. Browsing and organising saved files works offline.</span></div>
     <div><b>On-device</b><span>Text recognition and optional visual-meaning search run locally on your Mac.</span></div>
     <div><b>Network on request</b><span>Web imports, Explore and live pages contact source sites. Model downloads use Hugging Face; update checks use GitHub.</span></div>
-    <div><b>Yours to keep</b><span>Back up a library as a ZIP, rebuild its index, or export references and Spaces as PNG or SVG.</span></div>
+    <div><b>Yours to keep</b><span>Back up a library as a ZIP, rebuild its index, or export references to any folder.</span></div>
   </div>
 </section>
 
@@ -522,7 +485,6 @@
       <li role="option" data-href="#capture"><span>Capture</span><small>Section</small></li>
       <li role="option" data-href="#find"><span>Find</span><small>Section</small></li>
       <li role="option" data-href="#explore"><span>Explore</span><small>Section</small></li>
-      <li role="option" data-href="#spaces"><span>Spaces</span><small>Section</small></li>
       <li role="option" data-href="#context"><span>AI context</span><small>Section</small></li>
       <li role="option" data-href="#private"><span>Privacy</span><small>Section</small></li>
       <li role="option" data-act="theme"><span>Appearance</span><small class="theme-now">System</small></li>

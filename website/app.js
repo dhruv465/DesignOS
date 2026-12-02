@@ -666,61 +666,6 @@ function capture() {
   addEventListener('scroll', () => closeMenu(false), { passive: true });
 }
 
-/* ---------- Spaces: a board you can rearrange ---------- */
-
-function spaces() {
-  const space = $('.space'), board = $('.board'), inner = $('.board-inner'), zoom = $('.zoom output'), present = $('[data-present]');
-  const BW = 1200, BH = 680;
-  let k = 1, z = 10, selected = null;
-  const items = $$('.item', board).map((el) => ({ el, body: new Body({ x: +el.dataset.x, y: +el.dataset.y, r: +(el.dataset.r || 0), s: 1 }, place(el)) }));
-
-  function fit() {
-    const full = document.fullscreenElement === space, w = board.clientWidth;
-    k = Math.min(w / BW, full ? (space.clientHeight - 140) / BH : Infinity);
-    inner.style.transform = `scale(${k})`;
-    inner.style.left = `${(w - BW * k) / 2}px`;
-    board.style.height = `${BH * k}px`;
-    zoom.textContent = `${Math.round(k * 100)}%`;
-  }
-  function select(it) {
-    selected?.el.classList.remove('sel');
-    selected = it;
-    it?.el.classList.add('sel');
-  }
-  for (const it of items) {
-    drag(it.el, {
-      start() {
-        select(it);
-        it.el.style.zIndex = ++z;
-        it.el.classList.add('drag');
-        it.body.to({ s: 1.03 }, { response: 0.25 });
-        return { x: it.body.get('x'), y: it.body.get('y') };
-      },
-      move(dx, dy, v, c) {
-        const w = it.el.offsetWidth, h = it.el.offsetHeight;
-        it.body.set({ x: band(c.x + dx / k, 0, BW - w, BW / 2), y: band(c.y + dy / k, 0, BH - h, BH / 2) });
-      },
-      end(moved, v) {
-        it.el.classList.remove('drag');
-        const w = it.el.offsetWidth, h = it.el.offsetHeight, vx = moved ? v.x / k : 0, vy = moved ? v.y / k : 0;
-        const x = clamp(it.body.get('x') + project(vx, 0.996), 0, BW - w), y = clamp(it.body.get('y') + project(vy, 0.996), 0, BH - h);
-        it.body.to({ x, y, s: 1 }, { response: 0.5, damping: moved ? 0.8 : 1, velocity: { x: vx, y: vy } });
-      },
-    });
-  }
-  board.addEventListener('pointerdown', (e) => { if (e.target === board || e.target === inner) select(null); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') select(null); });
-  if (space.requestFullscreen) {
-    present.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : space.requestFullscreen()));
-    document.addEventListener('fullscreenchange', () => {
-      present.lastChild.textContent = document.fullscreenElement ? ' Stop' : ' Present';
-      fit();
-    });
-  } else present.hidden = true;
-  new ResizeObserver(fit).observe(board);
-  fit();
-}
-
 /* ---------- Rediscover: swipe to sort ---------- */
 
 function rediscover() {
@@ -1015,7 +960,7 @@ function dive() {
   }));
 }
 
-// The app window tilts up into place, then the scroll switches it from Library to Spaces.
+// The app window tilts up into place, then the scroll switches it from Library to Collections.
 function showcase({ pick, all }) {
   const track = $('.show'), stage = $('.show-stage'), win = $('.window');
   let shown = 0;
@@ -1105,7 +1050,7 @@ function reveals() {
   }), { rootMargin: '0px 0px -8% 0px' });
   for (const h of $$('h1, .sec-head h2')) { splitWords(h); h.classList.add('split'); io.observe(h); }
   $('h1').style.setProperty('--d0', '120ms');
-  const groups = ['.hero-copy > :not(h1)', '.sec-head > :not(h2)', '.capture > *', '.sync-row', '.trio > article', '.facts > div', '.lib-bar', '.lib-sub', '.drop-note', '.space', '.caption', '.tile', '.term', '.tool-list > div', '.finder', '.download .inner > :not(.dl-cards)', '.dl-card', '.foot > :not(.wordmark)'];
+  const groups = ['.hero-copy > :not(h1)', '.sec-head > :not(h2)', '.capture > *', '.sync-row', '.trio > article', '.facts > div', '.lib-bar', '.lib-sub', '.drop-note', '.caption', '.tile', '.term', '.tool-list > div', '.finder', '.download .inner > :not(.dl-cards)', '.dl-card', '.foot > :not(.wordmark)'];
   for (const sel of groups) {
     const seen = new Map();
     for (const el of $$(sel)) {
@@ -1135,7 +1080,6 @@ for (const el of $$('[data-clone]')) el.append(art(el.dataset.clone));
 hero();
 library(detailer());
 capture();
-spaces();
 rediscover();
 explore();
 keycaps();
