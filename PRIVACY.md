@@ -1,6 +1,6 @@
 # DesignOS browser extension privacy policy
 
-Effective October 15, 2026.
+Effective December 3, 2026.
 
 The DesignOS extension sends what you choose to save to the DesignOS app on your own computer. It has no servers, accounts, analytics or advertising, and nothing it handles is sent to us or to anyone else.
 
@@ -14,7 +14,7 @@ When you act:
 
 In the background, without you clicking anything:
 
-- **New X bookmarks and Instagram saves.** From installation, the extension schedules checks of the first page of your own X bookmarks every 2 minutes and of your own Instagram saved posts every 5 minutes. X checks begin after you first visit Bookmarks in this browser. It uses the account you're signed in to in this browser, so saves you make on your phone arrive too. The first successful read establishes a baseline; later checks send newly seen posts to DesignOS. Saves already present at that first read need an import you start. If you're signed out, it stops checking that site until you open it again. To read your X bookmarks, it notes the request X's own bookmarks page sends when your browser loads it (its address and headers, including X's anti-forgery token, but not your cookies) and repeats it. It reads nothing else on X or Instagram this way, and nothing on any other site.
+- **New X bookmarks, Instagram saves and Pinterest pins.** From installation, the extension schedules checks of your own X bookmarks every 2 minutes and of your own Instagram saved posts and Pinterest pins every 5 minutes. Each check reads the newest page, and older pages only until it reaches a post it has already seen, so saves made while your computer was off still arrive. X checks begin after you first visit Bookmarks in this browser. It uses the account you're signed in to in this browser, so saves you make on your phone arrive too. The first successful read establishes a baseline; later checks send newly seen posts to DesignOS. Saves already present at that first read need an import you start. If you're signed out, it checks that site again once an hour, or as soon as you open it. For Pinterest it first asks Pinterest which account is signed in (your username, kept so it isn't asked each time), and uses the Pinterest domain you last opened, such as pinterest.co.uk. To read your X bookmarks, it notes the request X's own bookmarks page sends when your browser loads it (its address and headers, including X's anti-forgery token, but not your cookies) and repeats it. It reads nothing else on X, Instagram or Pinterest this way, and nothing on any other site.
 
 It does not read website cookies, website passwords, form fields or your browser's history database. Apart from these saved-list checks and lookups, and imports you start, it makes no requests to the sites you visit, and it does nothing on other sites until you click it.
 
@@ -22,7 +22,7 @@ This handling includes website content; names and usernames shown on selected po
 
 ## Where the data goes
 
-Captures are sent only to the DesignOS app over your computer's local loopback address (`127.0.0.1`). The app and extension authenticate each other with a connection code copied from the app; captures and acknowledgments are encrypted. They never leave your computer through the extension. To save an image or video, the DesignOS app downloads it from the public address the post or page already uses.
+Captures are sent only to the DesignOS app over your computer's local loopback address (`127.0.0.1`). The app and extension authenticate each other with a connection code copied from the app; captures and acknowledgments are encrypted. They never leave your computer through the extension. To save an image or video, the DesignOS app downloads it from the public address the post or page already uses. For an X video saved without its file's address, the app asks X's public embed service for that post's video addresses, sending only the post's ID. For a Pinterest video that streams, the app asks Pinterest's public pin data the same way, sending only the pin's ID.
 
 ## What the extension stores
 
@@ -38,7 +38,7 @@ Removing the extension deletes this storage. Everything you save lives in your D
 
 ## Permissions
 
-At installation the extension asks for access to x.com and instagram.com (to read your own saved lists), pinterest.com, linkedin.com and cosmos.so (to read a saves page it opens for an import you start), and to observe requests (only to note X's bookmarks request). It already runs on those five sites to notice your Save clicks. To stop the background check, remove the extension.
+At installation the extension asks for access to x.com, api.x.com, instagram.com and Pinterest's own domains (to read your own saved lists), linkedin.com and cosmos.so (to read a saves page it opens for an import you start), and to observe requests (only to note X's bookmarks request). It already runs on those five sites to notice your Save clicks. To stop the background check, remove the extension.
 
 ## Sharing and sale
 
@@ -46,4 +46,4 @@ We do not sell, share or transfer your data, use it for advertising, or use it f
 
 ## Changes and contact
 
-If this policy changes, the new version will carry a new effective date. For support or privacy questions, [open an issue](https://github.com/dhruv465/DesignOS/issues). Store contact details will also be listed on the DesignOS store page when it is published. Do not include private references, connection codes or other credentials when requesting support.
+If this policy changes, the new version will be published at this address with a new effective date. Questions: [DesignOS support](https://github.com/dhruv465/DesignOS/issues). Please do not include private references, connection codes, or other credentials in a public issue.

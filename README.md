@@ -106,7 +106,7 @@ Connect each browser once. The app and extension authenticate each other and enc
 
 Right-click an image, page or link to save it. The toolbar also captures the visible page or a selected area. If DesignOS is closed, captures wait in the browser's local queue for later delivery.
 
-Once connected, X bookmarks check every two minutes after your first visit to Bookmarks; Instagram saves check every five minutes through your signed-in browser. Sync is always on. The first successful read establishes a baseline; use the popup's **Import saves** rows for earlier saves. Choose 25, 50, 100, 200, 500 or all, and use **Stop** to end an import.
+Once connected, X bookmarks check every two minutes after your first visit to Bookmarks; Instagram saves and Pinterest pins check every five minutes through your signed-in browser, so saves you make on your phone arrive too. If you're signed out, sync tries again every hour, or as soon as you open the site. Sync is always on. The first successful read establishes a baseline; use the popup's **Import saves** rows for earlier saves. Choose 25, 50, 100, 200, 500 or all, and use **Stop** to end an import.
 
 X Articles open as offline reading pages with their saved text and pictures. X and Instagram videos can save as playable MP4s, with a poster or captured frame as fallback. Carousels stay in one reference: open it and swipe or use the arrow keys to browse the slides.
 
