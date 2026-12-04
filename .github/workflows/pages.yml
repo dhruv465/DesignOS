@@ -41,6 +41,13 @@ jobs:
           cp scripts/install.sh _site/install.sh
           sh -n _site/install.sh
           node --check _site/app.js
+          # Pages lets browsers keep each file for 10 minutes on its own, so a new page could run with a cached
+          # old stylesheet or script. Point the page at this deploy's own copies by their content.
+          for f in styles.css app.js; do
+            v=$(sha256sum "_site/$f" | cut -c1-12)
+            sed -i "s|\"$f\"|\"$f?v=$v\"|" _site/index.html
+            grep -q "\"$f?v=$v\"" _site/index.html
+          done
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: _site
