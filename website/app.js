@@ -832,54 +832,6 @@ function palette() {
   $$('[data-open-palette]').forEach((b) => b.addEventListener('click', open));
 }
 
-// The showcase window is the app itself: Explore, Library and Collections filled with the library demo's
-// references, switched with the app's own tab pill. Cards are data-clone placeholders filled with art below.
-const FOLDERS = [
-  ['Mobile & UI', '#3b7be0', 'hellos group quit golden'], ['3D & objects', '#e07a3b', 'moss macro glitch'],
-  ['Scenes & worlds', '#5b8a4e', 'ruins seaside roomcube portal'], ['Motion', '#7d62d8', 'gradient smooth glitch'],
-  ['Game UI', '#2fa39a', 'magic player'], ['Onboarding', '#e0b53b', 'golden credits hellos'],
-];
-const SITES = ['All', 'cosmos.so', 'Godly', 'Dribbble', 'Awwwards', 'Savee'];
-function buildApp() {
-  const ids = $$('.grid .ref').map((f) => f.id.slice(4));
-  const card = (id) => `<div class="app-card" data-clone="${id}" style="--ar:${arOf(id)}"></div>`;
-  const chips = (names) => `<div class="app-chips" aria-hidden="true">${names.map((n, i) => `<span${i ? '' : ' class="on"'}>${n}</span>`).join('')}</div>`;
-  $('#page-explore').innerHTML = chips(SITES) + `<div class="app-grid">${ids.map((_, i) => card(ids[(i * 7 + 3) % ids.length])).join('')}</div>`;
-  $('#page-library').innerHTML = chips(['All', 'Saved', 'Unsorted', 'Trash']) + `<div class="app-grid">${ids.map(card).join('')}</div>`;
-  // The same folders as the "Collections and libraries" tile, with real references peeking out.
-  $('#page-collections').innerHTML = '<div class="folders"><div class="folder new"><div class="front"><b>+</b><small>New collection</small></div></div>' +
-    FOLDERS.map(([name, c, refs]) => {
-      const r = refs.split(' ');
-      return `<div class="folder"><div class="peek">${r.slice(0, 3).map((id) => `<i data-clone="${id}"></i>`).join('')}</div><div class="front"><b><i style="--c:${c}"></i>${name}</b><small>${r.length} references</small></div></div>`;
-    }).join('') + '</div>';
-}
-
-function tabs() {
-  const all = $$('.app-tabs [role=tab]');
-  let chosen = false; // once the visitor picks a page, scrolling no longer switches it
-  const pick = (t, byHand = false) => {
-    if (chosen && !byHand) return;
-    chosen ||= byHand;
-    all.forEach((u) => {
-      const on = u === t;
-      u.setAttribute('aria-selected', String(on));
-      u.tabIndex = on ? 0 : -1;
-      $(`#${u.getAttribute('aria-controls')}`).hidden = !on;
-    });
-  };
-  all.forEach((t, i) => {
-    t.addEventListener('click', () => pick(t, true));
-    t.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const n = all[(i + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length];
-      pick(n, true);
-      n.focus();
-    });
-  });
-  pick($('#tab-library'));
-  return { pick, library: $('#tab-library'), collections: $('#tab-collections') };
-}
-
 function copyButtons() {
   for (const b of $$('[data-copy]')) {
     b.addEventListener('click', async () => {
@@ -986,8 +938,9 @@ function dive() {
 }
 
 // The app window tilts up into place, then the scroll switches it from Library to Collections.
-function showcase({ pick, library, collections }) {
+function showcase() {
   const track = $('.show'), stage = $('.show-stage'), win = $('.window');
+  const library = $('#shot-library'), collections = $('#shot-collections');
   let shown = library;
   const state = (y, m) => {
     const p = span(y - m.T, 0, m.len), enter = span(vh - (m.T - y), 0, vh);
@@ -1002,7 +955,7 @@ function showcase({ pick, library, collections }) {
     win.style.opacity = 0.3 + 0.7 * a;
     stage.style.setProperty('--sp', p.toFixed(3));
     const want = p < 0.5 ? library : collections;
-    if (want !== shown) { shown = want; pick(want); }
+    if (want !== shown) { shown = want; library.hidden = want !== library; collections.hidden = want !== collections; }
   }));
 }
 
@@ -1101,7 +1054,6 @@ function spotlight() {
 /* ---------- Start ---------- */
 
 buildRail();
-buildApp();
 for (const el of $$('[data-clone]')) el.append(art(el.dataset.clone));
 hero();
 library(detailer());
@@ -1110,12 +1062,11 @@ rediscover();
 explore();
 keycaps();
 terminal();
-const shots = tabs();
 reveals();
 spotlight();
 if (!reduce.matches) {
   dive();
-  showcase(shots);
+  showcase();
   statement();
   railScene();
   darkOpen();

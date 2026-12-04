@@ -77,23 +77,13 @@
   </header>
   <div class="window">
     <div class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    <!-- The app itself, with sample references: app.js fills each page from the library demo's references. -->
-    <div class="win-body app">
-      <div class="app-top">
-        <b class="app-lib"><img src="assets/icon-128.png" alt="" width="20" height="20">Studio Library</b>
-        <span class="app-search" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>Search <kbd>⌘K</kbd></span>
-      </div>
-      <div class="app-page" id="page-explore" role="tabpanel" aria-labelledby="tab-explore" hidden></div>
-      <div class="app-page" id="page-library" role="tabpanel" aria-labelledby="tab-library"></div>
-      <div class="app-page" id="page-collections" role="tabpanel" aria-labelledby="tab-collections" hidden></div>
-      <div class="app-tabs" role="tablist" aria-label="DesignOS pages">
-        <button role="tab" id="tab-explore" aria-controls="page-explore" aria-selected="false">Explore</button>
-        <button role="tab" id="tab-library" aria-controls="page-library" aria-selected="true">Library</button>
-        <button role="tab" id="tab-collections" aria-controls="page-collections" aria-selected="false">Collections</button>
-      </div>
+    <!-- Real screenshots; scrolling moves from Library to Collections (showcase in app.js). -->
+    <div class="win-body">
+      <img id="shot-library" src="assets/library.jpg" width="1320" height="900" loading="lazy" alt="DesignOS library: a masonry gallery of saved app screens, 3D renders and motion clips, with the Explore, Library and Collections switcher below.">
+      <img id="shot-collections" src="assets/collections.jpg" width="1320" height="900" loading="lazy" alt="DesignOS Collections: a grid of tinted folders, each with its references peeking out, after a New collection card." hidden>
     </div>
   </div>
-  <p class="caption">Try the tabs: this is DesignOS, filled with sample references.</p>
+  <p class="caption">Real screenshots of DesignOS 0.6.18.</p>
   </div>
 </section>
 
