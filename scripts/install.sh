@@ -1,5 +1,5 @@
 #!/bin/sh
-# Installs or updates DesignOS from the latest GitHub release:
+# Installs or updates DesignOS from the latest GitHub release (its Cloudflare copy when that matches):
 #   curl -fsSL https://github.com/dhruv465/DesignOS/releases/latest/download/install.sh | sh
 # DesignOS isn't notarized. curl doesn't quarantine what it downloads, and the quarantine
 # flag is cleared anyway, so macOS opens it without the "could not verify" block.
@@ -47,7 +47,27 @@ stage=$(mktemp -d "$dir/.designos-install.XXXXXX")
 trap 'rm -rf "$tmp"; if [ ! -e "$stage/previous.app" ]; then rm -rf "$stage"; fi' EXIT
 
 printf "  ${CYAN}↓${RESET} Downloading DesignOS release for Apple Silicon…\n"
-curl -fL --progress-bar https://github.com/dhruv465/DesignOS/releases/latest/download/DesignOS-arm64.zip -o "$tmp/DesignOS.zip"
+# Cloudflare copy first: GitHub's file server crawls on some networks. The copy is used only when it
+# matches the checksum GitHub lists for the latest release; otherwise the ZIP comes from GitHub.
+mirror=https://pub-f4725b28f8244e97b636700fb9eee442.r2.dev
+release=$(curl -fsSL --max-time 20 https://api.github.com/repos/dhruv465/DesignOS/releases/latest 2>/dev/null || true)
+json() { printf '%s' "$release" | plutil -extract "$1" raw -o - - 2>/dev/null; }
+sum() { echo "sha256:$(shasum -a 256 "$tmp/DesignOS.zip" | cut -d' ' -f1)"; }
+tag=$(json tag_name || true)
+digest=""
+i=0
+while name=$(json "assets.$i.name"); do
+  if [ "$name" = DesignOS-arm64.zip ]; then digest=$(json "assets.$i.digest" || true); break; fi
+  i=$((i + 1))
+done
+if [ -n "$tag" ] && [ -n "$digest" ] && curl -fL --progress-bar --speed-limit 1024 --speed-time 30 "$mirror/$tag/DesignOS-arm64.zip" -o "$tmp/DesignOS.zip" && [ "$(sum)" = "$digest" ]; then
+  :
+else
+  github=https://github.com/dhruv465/DesignOS/releases/latest/download/DesignOS-arm64.zip
+  [ -z "$tag" ] || github="https://github.com/dhruv465/DesignOS/releases/download/$tag/DesignOS-arm64.zip"
+  curl -fL --progress-bar "$github" -o "$tmp/DesignOS.zip"
+  [ -z "$digest" ] || [ "$(sum)" = "$digest" ] || { echo "The download was damaged. Run this again." >&2; exit 1; }
+fi
 
 printf "  ${CYAN}📦${RESET} Extracting application bundle…\n"
 ditto -x -k "$tmp/DesignOS.zip" "$tmp"
