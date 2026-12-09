@@ -848,6 +848,12 @@ function version() {
     .then((r) => {
       const v = r?.tag_name?.match(/\d+\.\d+(\.\d+)?/)?.[0];
       if (v) $$('[data-version]').forEach((e) => { e.textContent = v; });
+      // Download buttons use the release's Cloudflare copy (scripts/publish-update.mjs uploads it):
+      // GitHub's file server crawls on some networks. Without this answer they keep GitHub links.
+      if (r?.tag_name) for (const e of $$('[href*="/releases/latest/download/DesignOS-arm64."], [data-href*="/releases/latest/download/DesignOS-arm64."]')) {
+        const attr = e.hasAttribute('href') ? 'href' : 'data-href';
+        e.setAttribute(attr, `https://pub-f4725b28f8244e97b636700fb9eee442.r2.dev/${r.tag_name}/${e.getAttribute(attr).split('/').pop()}`);
+      }
     })
     .catch(() => {});
 }
