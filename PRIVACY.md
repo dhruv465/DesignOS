@@ -1,6 +1,6 @@
 # DesignOS browser extension privacy policy
 
-Effective December 3, 2026.
+Effective December 15, 2026.
 
 The DesignOS extension sends what you choose to save to the DesignOS app on your own computer. It has no servers, accounts, analytics or advertising, and nothing it handles is sent to us or to anyone else.
 
@@ -14,7 +14,9 @@ When you act:
 
 In the background, without you clicking anything:
 
-- **New X bookmarks, Instagram saves and Pinterest pins.** From installation, the extension schedules checks of your own X bookmarks every 2 minutes and of your own Instagram saved posts and Pinterest pins every 5 minutes. Each check reads the newest page, and older pages only until it reaches a post it has already seen, so saves made while your computer was off still arrive. X checks begin after you first visit Bookmarks in this browser. It uses the account you're signed in to in this browser, so saves you make on your phone arrive too. The first successful read establishes a baseline; later checks send newly seen posts to DesignOS. Saves already present at that first read need an import you start. If you're signed out, it checks that site again once an hour, or as soon as you open it. For Pinterest it first asks Pinterest which account is signed in (your username, kept so it isn't asked each time), and uses the Pinterest domain you last opened, such as pinterest.co.uk. To read your X bookmarks, it notes the request X's own bookmarks page sends when your browser loads it (its address and headers, including X's anti-forgery token, but not your cookies) and repeats it. It reads nothing else on X, Instagram or Pinterest this way, and nothing on any other site.
+- **Auto-sync controls.** Auto-sync is on by default. Turn it off per platform in the popup to stop background checks for that platform. The preference stays in this browser. Manual imports and explicit saves still work.
+- **X bookmarks, Instagram saves and Pinterest pins.** The extension schedules checks every 30 seconds using this browser’s signed-in sessions. Saves on another device can arrive when you use the same account. After pairing or upgrading, the first successful check includes the latest page of unsent saves. Later checks look for new posts and can follow available pagination to catch up. If signed out, the extension checks again after an hour or when you reopen the site. Pinterest checks use your last opened Pinterest domain and cache the signed-in username. The extension remembers the request X sends for bookmarks, including its address and authorization and anti-forgery headers. When that request is unavailable or outdated, it fetches your X Bookmarks page in the background and looks for embedded bookmark data.
+- **LinkedIn Saved posts and Cosmos collections.** Once paired, the extension checks the LinkedIn Saved posts page and only Cosmos collections you previously imported. Every 30 seconds it requests those pages and reads up to 25 saved cards per page. A local offscreen document parses the HTML without running the site’s scripts. If the response lacks readable cards, the extension can check the same page in an existing tab. Background checks never open a tab, scroll or click controls.
 
 It does not read website cookies, website passwords, form fields or your browser's history database. Apart from these saved-list checks and lookups, and imports you start, it makes no requests to the sites you visit, and it does nothing on other sites until you click it.
 
@@ -22,14 +24,14 @@ This handling includes website content; names and usernames shown on selected po
 
 ## Where the data goes
 
-Captures are sent only to the DesignOS app over your computer's local loopback address (`127.0.0.1`). The app and extension authenticate each other with a connection code copied from the app; captures and acknowledgments are encrypted. They never leave your computer through the extension. To save an image or video, the DesignOS app downloads it from the public address the post or page already uses. For an X video saved without its file's address, the app asks X's public embed service for that post's video addresses, sending only the post's ID. For a Pinterest video that streams, the app asks Pinterest's public pin data the same way, sending only the pin's ID.
+For duplicate checks, the paired extension sends platform names and post IDs to the local app. Captures are sent only to the DesignOS app over your computer's local loopback address (`127.0.0.1`). The app and extension authenticate each other with a connection code copied from the app; captures and acknowledgments are encrypted. They never leave your computer through the extension. To save an image or video, the DesignOS app downloads it from the public address the post or page already uses. For an X video saved without its file's address, the app asks X's public embed service for that post's video addresses, sending only the post's ID. For a Pinterest video that streams, the app asks Pinterest's public pin data the same way, sending only the pin's ID.
 
 ## What the extension stores
 
 In the browser's local extension storage:
 
 - captures waiting for the app to open, and failed captures until you retry or clear them
-- the IDs of X and Instagram posts already sent, so a post is not sent twice
+- up to 5,000 recently delivered post identifiers, plus the addresses of imported Cosmos collections and recent card identifiers for saved pages
 - for the background check: the IDs of up to 2,000 posts per site it has already seen, when it last checked, and for X the remembered bookmarks request with its headers (no cookies)
 - the connection code, accessible only to trusted extension contexts
 - the app's local address, and the last status message
@@ -38,7 +40,7 @@ Removing the extension deletes this storage. Everything you save lives in your D
 
 ## Permissions
 
-At installation the extension asks for access to x.com, api.x.com, instagram.com and Pinterest's own domains (to read your own saved lists), linkedin.com and cosmos.so (to read a saves page it opens for an import you start), and to observe requests (only to note X's bookmarks request). It already runs on those five sites to notice your Save clicks. To stop the background check, remove the extension.
+At installation the extension asks for access to x.com, api.x.com, instagram.com and Pinterest's own domains (to read your own saved lists), linkedin.com and cosmos.so (to read saved posts and imported collections), and to observe requests (only to note X's bookmarks request). It already runs on those five sites to notice your Save clicks. Use the switches in the popup to stop individual background checks.
 
 ## Sharing and sale
 
